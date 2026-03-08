@@ -1,0 +1,31 @@
+Ques:-
+Earlier today, the Nautilus DevOps team deployed a new release for an application. However, a customer has reported a bug related to this recent release. Consequently, the team aims to revert to the previous version.
+There exists a deployment named nginx-deployment; initiate a rollback to the previous revision.
+
+
+
+Soln:-
+
+Step 1: Check if the existing Deployment and the existing Pods are active and running or not
+
+kubectl get deploy
+kubectl get pods
+
+
+
+Step 2: Describe a running existing Pod
+
+kubectl describe pods <pod name> (check for the current version of the image running inside the container using the describe command)
+
+
+
+Step 3: Perform the Rollback and to rollback the deployment to our last working version, we can use the following command
+
+kubectl rollout undo deployments/<deployment name>
+
+
+
+Step 4: Verification
+
+kubectl get pods
+kubectl describe pods <pod name> (check and verify for the older version of the image is updated or not)
